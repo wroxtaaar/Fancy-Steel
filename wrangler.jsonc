@@ -1,0 +1,9 @@
+{
+  "name": "gate-shop",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "gate-shop-db", "database_id": "PASTE-YOUR-DATABASE-ID" }
+  ]
+}
