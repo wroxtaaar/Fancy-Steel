@@ -3,6 +3,16 @@ import { Hono } from 'hono'
 const app = new Hono()
 const clean = (v) => String(v ?? '').trim().slice(0, 100)
 
+// Per visitor IP. Limits are set in wrangler.jsonc.
+const limit = (binding, message) => async (c, next) => {
+  const { success } = await c.env[binding].limit({ key: c.req.header('cf-connecting-ip') ?? 'unknown' })
+  if (!success) return c.json({ error: message }, 429)
+  await next()
+}
+
+app.use('/api/quote', limit('QUOTE_LIMIT', 'Too many requests. Wait a minute, or call us.'))
+app.use('/api/admin/*', limit('ADMIN_LIMIT', 'Too many tries. Wait a minute and try again.'))
+
 app.post('/api/quote', async (c) => {
   const b = (await c.req.json().catch(() => null)) ?? {}
   if (b.website) return c.json({ ok: true }) // hidden field: only bots fill it

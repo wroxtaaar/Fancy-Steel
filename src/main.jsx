@@ -99,6 +99,7 @@ function Admin() {
   return (
     <>
       <h1>Enquiries</h1>
+      <p role="alert">{error}</p>
       {rows.length === 0 && <p>No enquiries yet.</p>}
       {rows.map((r) => (
         <article key={r.id}>
