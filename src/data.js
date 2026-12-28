@@ -1,9 +1,9 @@
 // Edit this file with your real details.
 export const shop = {
-  name: 'Your Gate Works',
-  phone: '+919999999999',
-  whatsapp: '919999999999', // country code, no + sign
-  address: 'Your shop address',
+  name: 'Fancy Steel Works',
+  phone: '+919205971964',
+  whatsapp: '919205971964', // country code, no + sign
+  address: 'Talhedi Chungi',
 }
 
 // To add a photo: put it in public/gates/ and set photo: '/gates/file.jpg'
