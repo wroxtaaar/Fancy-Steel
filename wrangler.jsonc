@@ -4,7 +4,7 @@
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
   "d1_databases": [
-    { "binding": "DB", "database_name": "gate-shop-db", "database_id": "PASTE-YOUR-DATABASE-ID" }
+    { "binding": "DB", "database_name": "gate-shop-db", "database_id": "639ddd23-8044-4809-b4d6-7e567cf1090f" }
   ],
   "ratelimits": [
     { "name": "QUOTE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
